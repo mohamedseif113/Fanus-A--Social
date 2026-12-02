@@ -1,0 +1,190 @@
+{
+  "Metadata": {
+    "title": "FANUS AI",
+    "description": "Social media workspace for Fanus Yazılım."
+  },
+  "Shell": {
+    "product": "FANUS",
+    "mark": "AI",
+    "tagline": "Social media",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar",
+    "openNavigation": "Open menu",
+    "closeNavigation": "Close menu",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "workspace": "Fanus Yazılım",
+    "signedOut": "Not signed in",
+    "signOut": "Sign out",
+    "loading": "Loading",
+    "main": "Content"
+  },
+  "Nav": {
+    "groups": {
+      "overview": "Overview",
+      "content": "Content",
+      "distribution": "Distribution",
+      "insight": "Insight"
+    },
+    "dashboard": "Dashboard",
+    "accounts": "Social accounts",
+    "studio": "Content studio",
+    "images": "Image studio",
+    "calendar": "Content calendar",
+    "publishing": "Publishing",
+    "analytics": "Analytics",
+    "settings": "Settings"
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "description": "Accounts, posts, and publishing status collect here. No data source is connected.",
+    "workspaceStatus": "Empty workspace",
+    "sourceNote": "Figures are not invented. The same cards will show real values after connections and records exist.",
+    "connectedDescription": "Accounts, posts, and publishing status are read from this workspace.",
+    "connectedNote": "Figures come from database records. A missing record is zero. Engagement stays hidden until an insight record exists.",
+    "activityActions": {
+      "workspace_created": "Workspace created",
+      "member_joined": "A member joined",
+      "unassigned": "No account selected",
+      "untitled": "Post without text"
+    },
+    "emptyValue": "No records",
+    "unavailableValue": "No measurement",
+    "metrics": {
+      "accounts": {
+        "title": "Social accounts",
+        "description": "Connected Facebook Pages and Instagram accounts will appear here."
+      },
+      "posts": {
+        "title": "Posts",
+        "description": "The published post total will come from the database."
+      },
+      "scheduled": {
+        "title": "Scheduled",
+        "description": "Posts that have not gone out yet will be read from the calendar."
+      },
+      "engagement": {
+        "title": "Engagement",
+        "description": "Reach and engagement appear after insights are collected."
+      }
+    },
+    "activity": {
+      "title": "Recent activity",
+      "description": "Account, draft, and publishing events",
+      "emptyTitle": "No activity yet",
+      "emptyDescription": "Connection and publishing records will be listed here."
+    },
+    "upcoming": {
+      "title": "Upcoming posts",
+      "description": "Scheduled content and items waiting for approval",
+      "emptyTitle": "No scheduled posts",
+      "emptyDescription": "Posts placed on the calendar will appear here in date order."
+    },
+    "status": {
+      "scheduled": "Scheduled",
+      "pending_approval": "Pending approval",
+      "approved": "Approved"
+    }
+  },
+  "Modules": {
+    "phase": "Later phase",
+    "accounts": {
+      "title": "Social accounts",
+      "description": "Account connection, status, and profile details will live in this module. Sample accounts are not shown."
+    },
+    "studio": {
+      "title": "Content studio",
+      "description": "Captions, ideas, hashtags, and calls to action open in a later phase."
+    },
+    "images": {
+      "title": "Image studio",
+      "description": "Image generation and preview in social formats open in a later phase."
+    },
+    "calendar": {
+      "title": "Content calendar",
+      "description": "Month and week planning, approval, and scheduling open in a later phase."
+    },
+    "publishing": {
+      "title": "Publishing",
+      "description": "The queue will update only from an official API response. There is no queue in this phase."
+    },
+    "analytics": {
+      "title": "Analytics",
+      "description": "Reach, impressions, and engagement will be read from insight records. There is no sample chart."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Profile, roles, and invites are managed here. Theme and language stay in the top bar."
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "This address is not part of FANUS AI.",
+    "action": "Back to the dashboard"
+  },
+  "Error": {
+    "title": "This screen could not load",
+    "description": "Try the page again.",
+    "action": "Try again"
+  },
+  "Auth": {
+    "loginTitle": "Sign in",
+    "loginDescription": "Enter the workspace with your email and password.",
+    "signupTitle": "Create a workspace",
+    "signupDescription": "The first account becomes the organization owner. No sample user is added.",
+    "inviteTitle": "Accept an invite",
+    "inviteDescription": "Join {organization} as {role}.",
+    "inviteInvalid": "This invite link is invalid or expired.",
+    "setupTitle": "Finish the workspace",
+    "setupDescription": "Your account exists, and it is not attached to an organization yet.",
+    "forgotTitle": "Reset password",
+    "forgotDescription": "A reset link is sent to this address when Supabase email is configured.",
+    "email": "Email",
+    "password": "Password",
+    "fullName": "Full name",
+    "organization": "Organization",
+    "submitLogin": "Sign in",
+    "submitSignup": "Create account",
+    "submitSetup": "Create workspace",
+    "submitReset": "Send reset link",
+    "goToSignup": "New workspace",
+    "goToLogin": "Back to sign in",
+    "forgot": "Forgot password",
+    "notConfiguredTitle": "Supabase is not connected",
+    "notConfiguredBody": "Sign-in does not run until the environment variables are set. This screen does not pretend the project is connected.",
+    "invalidConfig": "The Supabase URL or anon key is invalid. Correct the values and rebuild the app.",
+    "serviceRoleMissing": "The service role key is not set on the server. Sign-in can still use the anon key. That key is never sent to the browser.",
+    "serviceRoleReady": "The service role key is set only in the server environment.",
+    "schemaError": "The database schema does not appear to be applied. Run the SQL file in supabase/migrations on your project.",
+    "confirmNotice": "If email confirmation is enabled, the link in your inbox completes sign-in.",
+    "resetNotice": "If the address is registered, a reset message was sent.",
+    "invalidForm": "Check the fields. The password needs at least 8 characters.",
+    "requiredEnv": "Required variables"
+  },
+  "Settings": {
+    "profile": "Profile",
+    "members": "Members",
+    "membersDescription": "Real accounts in this workspace.",
+    "invites": "Invites",
+    "invitesDescription": "The invite link is shown once. Only its hash is stored.",
+    "inviteEmail": "Email",
+    "inviteRole": "Role",
+    "createInvite": "Create invite",
+    "inviteOnce": "Save this link. It will not be shown again.",
+    "noMembers": "Member records could not be read.",
+    "noInvites": "No pending invites.",
+    "pending": "Pending",
+    "accepted": "Accepted",
+    "saveRole": "Save role",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "editor": "Editor",
+      "approver": "Approver",
+      "viewer": "Viewer"
+    }
+  }
+}

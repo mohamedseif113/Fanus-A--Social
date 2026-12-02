@@ -1,0 +1,12 @@
+node_modules
+.next
+.pnpm-store
+.npm-cache
+out
+dist
+.vercel
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+next-env.d.ts

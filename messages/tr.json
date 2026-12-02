@@ -1,0 +1,190 @@
+{
+  "Metadata": {
+    "title": "FANUS AI",
+    "description": "Fanus Yazılım için sosyal medya yönetim alanı."
+  },
+  "Shell": {
+    "product": "FANUS",
+    "mark": "AI",
+    "tagline": "Sosyal medya",
+    "expandSidebar": "Kenar çubuğunu genişlet",
+    "collapseSidebar": "Kenar çubuğunu daralt",
+    "openNavigation": "Menüyü aç",
+    "closeNavigation": "Menüyü kapat",
+    "language": "Dil",
+    "theme": "Tema",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Sistem",
+    "workspace": "Fanus Yazılım",
+    "signedOut": "Oturum açılmadı",
+    "signOut": "Çıkış",
+    "loading": "Yükleniyor",
+    "main": "İçerik"
+  },
+  "Nav": {
+    "groups": {
+      "overview": "Genel",
+      "content": "İçerik",
+      "distribution": "Dağıtım",
+      "insight": "İçgörü"
+    },
+    "dashboard": "Kontrol paneli",
+    "accounts": "Sosyal hesaplar",
+    "studio": "İçerik stüdyosu",
+    "images": "Görsel stüdyosu",
+    "calendar": "İçerik takvimi",
+    "publishing": "Yayın yönetimi",
+    "analytics": "Analitik",
+    "settings": "Ayarlar"
+  },
+  "Dashboard": {
+    "title": "Kontrol paneli",
+    "description": "Hesaplar, gönderiler ve yayın durumu tek alanda toplanır. Şu an bağlı bir veri kaynağı yok.",
+    "workspaceStatus": "Boş çalışma alanı",
+    "sourceNote": "Rakamlar uydurulmaz. Bağlantı ve kayıtlar oluştuğunda aynı kartlar gerçek değerleri gösterecek.",
+    "connectedDescription": "Hesaplar, gönderiler ve yayın durumu bu çalışma alanından okunur.",
+    "connectedNote": "Rakamlar veritabanındaki kayıtlardır. Kayıt yoksa değer sıfırdır. Etkileşim, içgörü kaydı olmadan gösterilmez.",
+    "activityActions": {
+      "workspace_created": "Çalışma alanı oluşturuldu",
+      "member_joined": "Yeni üye katıldı",
+      "unassigned": "Hesap seçilmedi",
+      "untitled": "Metinsiz gönderi"
+    },
+    "emptyValue": "Kayıt yok",
+    "unavailableValue": "Ölçüm yok",
+    "metrics": {
+      "accounts": {
+        "title": "Sosyal hesaplar",
+        "description": "Bağlı Facebook Sayfası ve Instagram hesabı burada durur."
+      },
+      "posts": {
+        "title": "Gönderiler",
+        "description": "Yayınlanan gönderilerin toplamı veritabanından gelecek."
+      },
+      "scheduled": {
+        "title": "Planlananlar",
+        "description": "Tarihi gelmemiş gönderiler takvimden okunacak."
+      },
+      "engagement": {
+        "title": "Etkileşim",
+        "description": "Erişim ve etkileşim, içgörüler alındıktan sonra görünür."
+      }
+    },
+    "activity": {
+      "title": "Son hareketler",
+      "description": "Hesap, taslak ve yayın olayları",
+      "emptyTitle": "Henüz hareket yok",
+      "emptyDescription": "Bağlantı ve yayın kayıtları burada listelenecek."
+    },
+    "upcoming": {
+      "title": "Yaklaşan gönderiler",
+      "description": "Planlı ve onay bekleyen içerik",
+      "emptyTitle": "Planlanmış gönderi yok",
+      "emptyDescription": "Takvime alınan gönderiler tarih sırasıyla burada duracak."
+    },
+    "status": {
+      "scheduled": "Planlandı",
+      "pending_approval": "Onay bekliyor",
+      "approved": "Onaylandı"
+    }
+  },
+  "Modules": {
+    "phase": "Sonraki aşama",
+    "accounts": {
+      "title": "Sosyal hesaplar",
+      "description": "Hesap bağlama, durum ve profil bilgisi bu modülde toplanacak. Örnek hesap eklenmez."
+    },
+    "studio": {
+      "title": "İçerik stüdyosu",
+      "description": "Başlık, fikir, hashtag ve eylem çağrısı üretimi sonraki aşamada açılacak."
+    },
+    "images": {
+      "title": "Görsel stüdyosu",
+      "description": "Sosyal medya boyutlarında görsel üretimi ve önizleme sonraki aşamada açılacak."
+    },
+    "calendar": {
+      "title": "İçerik takvimi",
+      "description": "Aylık ve haftalık plan, onay ve zamanlama sonraki aşamada açılacak."
+    },
+    "publishing": {
+      "title": "Yayın yönetimi",
+      "description": "Yayın kuyruğu yalnızca resmi API yanıtıyla güncellenecek. Bu aşamada kuyruk yok."
+    },
+    "analytics": {
+      "title": "Analitik",
+      "description": "Erişim, gösterim ve etkileşim içgörü kayıtlarından okunacak. Örnek grafik yok."
+    },
+    "settings": {
+      "title": "Ayarlar",
+      "description": "Profil, roller ve davetler burada yönetilir. Tema ve dil üst çubuktan değişir."
+    }
+  },
+  "NotFound": {
+    "title": "Sayfa bulunamadı",
+    "description": "Bu adres FANUS AI içinde yok.",
+    "action": "Kontrol paneline dön"
+  },
+  "Error": {
+    "title": "Ekran yüklenemedi",
+    "description": "Sayfayı yeniden deneyin.",
+    "action": "Yeniden dene"
+  },
+  "Auth": {
+    "loginTitle": "Oturum aç",
+    "loginDescription": "Fanus çalışma alanına e-posta ve parola ile girin.",
+    "signupTitle": "Çalışma alanı oluştur",
+    "signupDescription": "İlk hesap, organizasyonun sahibi olur. Örnek kullanıcı eklenmez.",
+    "inviteTitle": "Daveti kabul et",
+    "inviteDescription": "{organization} çalışma alanına {role} rolüyle katılın.",
+    "inviteInvalid": "Davet bağlantısı geçersiz veya süresi dolmuş.",
+    "setupTitle": "Çalışma alanını tamamla",
+    "setupDescription": "Hesabınız var, bağlı bir organizasyon yok. Buradan bir çalışma alanı açabilirsiniz.",
+    "forgotTitle": "Parolayı sıfırla",
+    "forgotDescription": "Sıfırlama bağlantısı bu adrese gönderilir. Gönderim, Supabase e-posta ayarına bağlıdır.",
+    "email": "E-posta",
+    "password": "Parola",
+    "fullName": "Ad soyad",
+    "organization": "Organizasyon",
+    "submitLogin": "Giriş yap",
+    "submitSignup": "Hesap oluştur",
+    "submitSetup": "Çalışma alanını aç",
+    "submitReset": "Sıfırlama bağlantısı gönder",
+    "goToSignup": "Yeni çalışma alanı",
+    "goToLogin": "Girişe dön",
+    "forgot": "Parolamı unuttum",
+    "notConfiguredTitle": "Supabase bağlı değil",
+    "notConfiguredBody": "Giriş, ortam değişkenleri tanımlanmadan çalışmaz. Değerler yerleştirilmeden bağlantı kurulmuş sayılmaz.",
+    "invalidConfig": "Supabase adresi veya anon anahtarı geçersiz. Değerleri düzeltip uygulamayı yeniden derleyin.",
+    "serviceRoleMissing": "Servis rolü anahtarı sunucuda yok. Oturum açma anon anahtarla çalışabilir. Bu anahtar tarayıcıya konmaz.",
+    "serviceRoleReady": "Servis rolü anahtarı yalnızca sunucu ortamında tanımlı.",
+    "schemaError": "Veritabanı şeması uygulanmamış görünüyor. supabase/migrations içindeki SQL dosyasını projenizde çalıştırın.",
+    "confirmNotice": "E-posta onayı açıksa gelen kutunuzdaki bağlantı oturumu tamamlar.",
+    "resetNotice": "Adres kayıtlıysa sıfırlama iletisi gönderildi.",
+    "invalidForm": "Alanları kontrol edin. Parola en az 8 karakter olmalı.",
+    "requiredEnv": "Gerekli değişkenler"
+  },
+  "Settings": {
+    "profile": "Profil",
+    "members": "Üyeler",
+    "membersDescription": "Bu çalışma alanındaki gerçek hesaplar.",
+    "invites": "Davetler",
+    "invitesDescription": "Davet bağlantısı bir kez gösterilir ve veritabanında yalnızca özeti saklanır.",
+    "inviteEmail": "E-posta",
+    "inviteRole": "Rol",
+    "createInvite": "Davet oluştur",
+    "inviteOnce": "Bu bağlantıyı saklayın. Bir daha gösterilmez.",
+    "noMembers": "Üye kaydı okunamadı.",
+    "noInvites": "Bekleyen davet yok.",
+    "pending": "Bekliyor",
+    "accepted": "Kabul edildi",
+    "saveRole": "Rolü kaydet",
+    "roles": {
+      "owner": "Sahip",
+      "admin": "Yönetici",
+      "editor": "Editör",
+      "approver": "Onaycı",
+      "viewer": "İzleyici"
+    }
+  }
+}
