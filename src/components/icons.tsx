@@ -143,3 +143,30 @@ export function MonitorIcon(props: IconProps) {
     </Svg>
   );
 }
+
+export function InboxIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M4 13.5 6.2 6.8A2 2 0 0 1 8.1 5.5h7.8a2 2 0 0 1 1.9 1.3L20 13.5" />
+      <path d="M4 13.5h4.2l1.2 2h5.2l1.2-2H20V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18v-4.5Z" />
+    </Svg>
+  );
+}
+
+export function SparkIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M12 3.5 13.4 8.6 18.5 10 13.4 11.4 12 16.5 10.6 11.4 5.5 10 10.6 8.6 12 3.5Z" />
+      <path d="M18 14.5 18.6 16.4 20.5 17 18.6 17.6 18 19.5 17.4 17.6 15.5 17 17.4 16.4 18 14.5Z" />
+    </Svg>
+  );
+}
+
+export function AssistantIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <rect x="4" y="6" width="16" height="12" rx="3" />
+      <path d="M9 11h.01M15 11h.01M9.5 14.5c1.2.8 3.8.8 5 0M12 3.5V6" />
+    </Svg>
+  );
+}

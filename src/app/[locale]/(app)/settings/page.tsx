@@ -3,10 +3,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/layout/page-header";
 import { InviteForm } from "@/components/settings/invite-form";
 import { RoleForm } from "@/components/settings/role-form";
+import { WorkspaceSettingsForm } from "@/components/settings/workspace-settings-form";
 import { getRequestOrigin } from "@/lib/auth/request-origin";
 import { getAppSession } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
-import type { AppRole } from "@/types/database";
+import type { AppRole, BrandProfile } from "@/types/database";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -22,6 +23,7 @@ export default async function SettingsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Settings");
+  const t3 = await getTranslations("Phase3.settings");
   const heading = await getTranslations("Modules.settings");
   const session = await getAppSession();
   const origin = await getRequestOrigin();
@@ -31,6 +33,13 @@ export default async function SettingsPage({ params }: Props) {
   }
 
   const supabase = await createClient();
+  const orgResult = supabase
+    ? await supabase
+        .from("organizations")
+        .select("timezone, max_social_accounts, require_approval, auto_publish_approved, weekly_strategy_enabled, weekly_strategy_day, weekly_report_enabled, brand_profile")
+        .eq("id", session.organizationId)
+        .maybeSingle()
+    : { data: null, error: null };
   const membersResult = supabase
     ? await supabase
         .from("profiles")
@@ -68,6 +77,24 @@ export default async function SettingsPage({ params }: Props) {
             <span className="text-muted-foreground"> · {t(`roles.${session.role}`)}</span>
           </p>
         </div>
+      </section>
+      <section className="rounded-xl border border-border bg-card p-5">
+        <h2 className="text-sm font-semibold">{t3("title")}</h2>
+        <p className="mt-1 mb-4 text-sm text-muted-foreground">{t3("subtitle")}</p>
+        {canManage && orgResult.data ? (
+          <WorkspaceSettingsForm
+            timezone={orgResult.data.timezone ?? "Europe/Istanbul"}
+            maxSocialAccounts={orgResult.data.max_social_accounts ?? 3}
+            requireApproval={orgResult.data.require_approval ?? true}
+            autoPublishApproved={orgResult.data.auto_publish_approved ?? true}
+            weeklyStrategyEnabled={orgResult.data.weekly_strategy_enabled ?? false}
+            weeklyStrategyDay={orgResult.data.weekly_strategy_day ?? 1}
+            weeklyReportEnabled={orgResult.data.weekly_report_enabled ?? false}
+            brandProfile={(orgResult.data.brand_profile ?? {}) as BrandProfile}
+          />
+        ) : (
+          <p className="text-sm text-muted-foreground">{t3("readOnly")}</p>
+        )}
       </section>
       <section className="rounded-xl border border-border bg-card p-5">
         <h2 className="text-sm font-semibold">{t("members")}</h2>

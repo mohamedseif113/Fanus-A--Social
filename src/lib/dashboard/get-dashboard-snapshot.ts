@@ -102,7 +102,17 @@ export async function getDashboardSnapshot(): Promise<DashboardSnapshot> {
     recentActivity: (activity.data ?? []).map((event) => ({
       id: event.id,
       occurredAt: event.created_at,
-      summary: event.action === "workspace_created" || event.action === "member_joined"
+      summary: [
+        "workspace_created",
+        "member_joined",
+        "accounts_connected",
+        "account_disconnected",
+        "strategy_generated",
+        "strategy_approved",
+        "post_published",
+        "publish_failed",
+        "report_generated",
+      ].includes(event.action)
         ? t(event.action)
         : event.action,
     })),

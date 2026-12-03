@@ -6,6 +6,7 @@ export const navigationGroups = [
   {
     key: "content",
     items: [
+      { href: "/assistant", labelKey: "assistant", icon: "assistant" },
       { href: "/studio", labelKey: "studio", icon: "pen" },
       { href: "/images", labelKey: "images", icon: "image" },
       { href: "/calendar", labelKey: "calendar", icon: "calendar" },
@@ -20,7 +21,11 @@ export const navigationGroups = [
   },
   {
     key: "insight",
-    items: [{ href: "/analytics", labelKey: "analytics", icon: "chart" }],
+    items: [
+      { href: "/analytics", labelKey: "analytics", icon: "chart" },
+      { href: "/inbox", labelKey: "inbox", icon: "inbox" },
+      { href: "/automation", labelKey: "automation", icon: "spark" },
+    ],
   },
 ] as const;
 

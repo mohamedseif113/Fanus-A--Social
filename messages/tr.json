@@ -30,12 +30,15 @@
       "insight": "İçgörü"
     },
     "dashboard": "Kontrol paneli",
+    "assistant": "AI Pazarlama Asistanı",
     "accounts": "Sosyal hesaplar",
     "studio": "İçerik stüdyosu",
     "images": "Görsel stüdyosu",
     "calendar": "İçerik takvimi",
     "publishing": "Yayın yönetimi",
     "analytics": "Analitik",
+    "inbox": "Gelen kutusu",
+    "automation": "Otomasyon",
     "settings": "Ayarlar"
   },
   "Dashboard": {
@@ -48,6 +51,13 @@
     "activityActions": {
       "workspace_created": "Çalışma alanı oluşturuldu",
       "member_joined": "Yeni üye katıldı",
+      "accounts_connected": "Sosyal hesaplar bağlandı",
+      "account_disconnected": "Sosyal hesap bağlantısı kesildi",
+      "strategy_generated": "Haftalık AI stratejisi oluşturuldu",
+      "strategy_approved": "Haftalık AI stratejisi onaylandı",
+      "post_published": "Gönderi Meta'da yayınlandı",
+      "publish_failed": "Gönderi yayını başarısız oldu",
+      "report_generated": "Performans raporu oluşturuldu",
       "unassigned": "Hesap seçilmedi",
       "untitled": "Metinsiz gönderi"
     },
@@ -90,34 +100,46 @@
     }
   },
   "Modules": {
-    "phase": "Sonraki aşama",
+    "phase": "Çalışma alanı",
+    "assistant": {
+      "title": "AI Pazarlama Asistanı",
+      "description": "Marka kimliği ve gerçek Meta verilerine göre haftalık Türkçe içerik stratejisi üretin ve onaylayın."
+    },
     "accounts": {
       "title": "Sosyal hesaplar",
-      "description": "Hesap bağlama, durum ve profil bilgisi bu modülde toplanacak. Örnek hesap eklenmez."
+      "description": "Şirket hesap yuvalarını Meta OAuth ile yönetin. Token'lar sunucuda şifreli kalır."
     },
     "studio": {
       "title": "İçerik stüdyosu",
-      "description": "Başlık, fikir, hashtag ve eylem çağrısı üretimi sonraki aşamada açılacak."
+      "description": "Türkçe metin, fikir ve hashtag üretin, düzenleyin ve taslak olarak kaydedin."
     },
     "images": {
       "title": "Görsel stüdyosu",
-      "description": "Sosyal medya boyutlarında görsel üretimi ve önizleme sonraki aşamada açılacak."
+      "description": "Marka tarzına uygun görseller ve 9:16 Instagram Story tasarımları üretin veya yükleyin."
     },
     "calendar": {
       "title": "İçerik takvimi",
-      "description": "Aylık ve haftalık plan, onay ve zamanlama sonraki aşamada açılacak."
+      "description": "Feed ve Instagram Story gönderilerini çalışma alanı saat diliminde onay akışıyla planlayın."
     },
     "publishing": {
       "title": "Yayın yönetimi",
-      "description": "Yayın kuyruğu yalnızca resmi API yanıtıyla güncellenecek. Bu aşamada kuyruk yok."
+      "description": "Bir gönderi, Meta dış gönderi kimliği döndürene kadar yayınlanmış sayılmaz."
     },
     "analytics": {
-      "title": "Analitik",
-      "description": "Erişim, gösterim ve etkileşim içgörü kayıtlarından okunacak. Örnek grafik yok."
+      "title": "Analitik ve Raporlar",
+      "description": "Gerçek Meta içgörüleri, takipçi artışı, en iyi gönderiler ve haftalık/aylık raporlar."
+    },
+    "inbox": {
+      "title": "Gelen kutusu",
+      "description": "Meta'dan eşitlenen Instagram ve Facebook Sayfa mesajları ile yorumları."
+    },
+    "automation": {
+      "title": "Otomasyon",
+      "description": "Doğrulanmış Meta webhook'larıyla çalışan anahtar kelime kuralları ve müşteri adayı yakalama."
     },
     "settings": {
       "title": "Ayarlar",
-      "description": "Profil, roller ve davetler burada yönetilir. Tema ve dil üst çubuktan değişir."
+      "description": "Profil, marka kimliği, hesap yuvaları, onay kuralları ve ekip davetleri."
     }
   },
   "NotFound": {
@@ -185,6 +207,182 @@
       "editor": "Editör",
       "approver": "Onaycı",
       "viewer": "İzleyici"
+    }
+  },
+  "Phase2": {
+    "missing": "Bu işlem için sunucuda şu değişkenler gerekir:",
+    "connect": "Meta ile bağla",
+    "disconnect": "Bağlantıyı kes",
+    "confirmDisconnect": "Bu hesabın bağlantısı kesilsin ve token silinsin mi?",
+    "noAccounts": "Bağlı hesap yok.",
+    "chooseAccounts": "Bu yetkilendirmede Meta'nın döndürdüğü hesapları seçin.",
+    "saveAccounts": "Seçilen hesapları bağla",
+    "generate": "Üret",
+    "brief": "Kısa açıklama",
+    "saveDraft": "Taslağı kaydet",
+    "draftBody": "Taslak metni",
+    "delete": "Sil",
+    "duplicate": "Kopyala",
+    "schedule": "Planla",
+    "requestApproval": "Onay iste",
+    "approve": "Onayla",
+    "reject": "Reddet",
+    "noDrafts": "Henüz taslak yok.",
+    "prompt": "Görsel istemi",
+    "upload": "Görsel yükle",
+    "noImages": "Henüz görsel yok.",
+    "sync": "Meta'dan eşitle",
+    "reply": "Yanıt gönder",
+    "noMessages": "Eşitlenmiş konuşma yok.",
+    "saveRule": "Kuralı kaydet",
+    "noRules": "Henüz otomasyon kuralı yok.",
+    "retry": "Başarısız işi yeniden dene",
+    "noJobs": "Henüz yayın işi yok.",
+    "unavailable": "Platform bu ölçümü döndürmedi",
+    "emptyMetric": "Kayıt yok",
+    "timezone": "Saatler çalışma alanının saat dilimini kullanır."
+  },
+  "Phase3": {
+    "accounts": {
+      "slotUsage": "{count} / {max} hesap yuvası bağlı",
+      "unassignedSlot": "Yuva yok",
+      "slotLabel": "Yuva #{slot}",
+      "slotTitlePlaceholder": "Rol / etiket (ör. Ana Instagram)",
+      "slotNotesPlaceholder": "AI için hesap marka notu",
+      "saveSlot": "Yuvayı kaydet",
+      "errors": {
+        "oauth": "Meta yetkilendirmesi başarısız oldu veya süresi doldu. Yeniden deneyin.",
+        "meta": "Sunucuda Meta kimlik bilgileri veya TOKEN_ENCRYPTION_KEY eksik.",
+        "schema": "Veritabanı şeması güncel değil. Faz 2 ve Faz 3 migration dosyalarını uygulayın.",
+        "forbidden": "Sosyal hesapları yalnızca sahip ve yöneticiler bağlayabilir."
+      }
+    },
+    "settings": {
+      "title": "Marka Kimliği ve Otomasyon",
+      "subtitle": "Fanus Yazılım marka tonunu, 3 hesap sınırını, onay zorunluluğunu ve zamanlı otomasyonu yapılandırın.",
+      "readOnly": "Marka ve otomasyon ayarlarını yalnızca sahip ve yöneticiler düzenleyebilir.",
+      "companyName": "Şirket adı",
+      "sector": "Sektör",
+      "description": "Şirket tanımı",
+      "descriptionPlaceholder": "Fanus Yazılım'ın geliştirdiği çözümler, değer önerisi ve iletişim tarzı...",
+      "brandVoice": "Marka tonu",
+      "targetAudience": "Hedef kitle",
+      "targetAudiencePlaceholder": "KOBİ'ler, yazılım yöneticileri, kurumsal ekipler...",
+      "productsServices": "Ürün ve hizmetler",
+      "productsPlaceholder": "Özel yazılım, SaaS platformları, yapay zeka otomasyonu...",
+      "defaultHashtags": "Varsayılan hashtag'ler (virgülle ayırın)",
+      "visualStyle": "Görsel ve tasarım dili",
+      "visualStylePlaceholder": "Minimal, sıcak nötr tonlar, modern teknoloji editoryal tarzı...",
+      "timezone": "Çalışma alanı saat dilimi (IANA)",
+      "maxAccounts": "Hesap yuvası sınırı",
+      "requireApproval": "Yayın öncesi onay zorunlu olsun (onaysız içerik yayınlanmasın)",
+      "autoPublishApproved": "Onaylanan gönderileri otomatik yayın kuyruğuna al",
+      "weeklyStrategyEnabled": "Zamanlı haftalık AI strateji üretimini etkinleştir",
+      "weeklyReportEnabled": "Otomatik haftalık performans raporu üretimini etkinleştir",
+      "weeklyStrategyDay": "Haftalık strateji üretim günü",
+      "save": "Çalışma alanı ayarlarını kaydet",
+      "days": {
+        "1": "Pazartesi",
+        "2": "Salı",
+        "3": "Çarşamba",
+        "4": "Perşembe",
+        "5": "Cuma",
+        "6": "Cumartesi",
+        "7": "Pazar"
+      }
+    },
+    "assistant": {
+      "promptLabel": "AI Pazarlama Asistanına Sor",
+      "defaultPrompt": "Bu hafta ne paylaşalım? Marka kimliğimize ve geçmiş performansımıza göre haftalık içerik planı oluştur.",
+      "weekStart": "Hafta başlangıcı (Pazartesi)",
+      "generateButton": "Haftalık strateji üret",
+      "approveStrategy": "Tüm stratejiyi onayla ve planla",
+      "rejectStrategy": "Stratejiyi reddet",
+      "weekLabel": "{week} haftası",
+      "noStrategies": "Henüz haftalık strateji üretilmedi. Yukarıdan asistana sorarak oluşturabilirsiniz.",
+      "generateItemImage": "Görsel üret",
+      "noItemImage": "Henüz görsel eklenmedi",
+      "creativeBrief": "Kreatif özet",
+      "unassignedAccount": "Hesap seçin",
+      "noMediaOption": "Görsel ekli değil",
+      "imagePromptLabel": "AI görsel istemi",
+      "saveItem": "Öğeyi kaydet"
+    },
+    "studio": {
+      "alternative": "Alternatif metin",
+      "draftTitlePlaceholder": "Taslak başlığı (isteğe bağlı)",
+      "hashtagsPlaceholder": "hashtag1, hashtag2, hashtag3",
+      "updateDraft": "Taslağı güncelle"
+    },
+    "images": {
+      "applyBrandStyle": "Çalışma alanı marka görsel stilini uygula"
+    },
+    "calendar": {
+      "noMedia": "Görsel ekli değil (yalnızca metin)",
+      "approvalRequiredOn": "Yayın öncesi onay zorunlu",
+      "approvalRequiredOff": "Doğrudan planlama çalışma alanı ayarıyla açık",
+      "monthView": "Aylık",
+      "weekView": "Haftalık",
+      "queuePost": "Onaylı gönderiyi kuyruğa al",
+      "editPost": "Düzenle / yeniden planla",
+      "savePost": "Değişiklikleri kaydet",
+      "cancelPost": "Taslağa al / iptal et",
+      "weekdays": {
+        "mon": "Pzt",
+        "tue": "Sal",
+        "wed": "Çar",
+        "thu": "Per",
+        "fri": "Cum",
+        "sat": "Cmt",
+        "sun": "Paz"
+      }
+    },
+    "publishing": {
+      "runDueNow": "Zamanı gelen işleri çalıştır",
+      "notifications": "Yayın ve Hesap Bildirimleri",
+      "dismiss": "Kapat"
+    },
+    "analytics": {
+      "collectNow": "Meta'dan içgörüleri topla",
+      "generateWeekly": "Haftalık rapor oluştur",
+      "generateMonthly": "Aylık rapor oluştur",
+      "overview30d": "Son 30 gün özeti",
+      "followers": "Takipçiler",
+      "followerGrowth": "Takipçi artışı",
+      "reach": "Erişim",
+      "impressions": "Gösterim",
+      "views": "Görüntülenme",
+      "engagement": "Etkileşim",
+      "accountBreakdown": "Hesap performansı",
+      "snapshotsLabel": "kayıt",
+      "bestPosts": "En iyi performans gösteren gönderiler",
+      "reports": "Haftalık ve Aylık Raporlar",
+      "noReports": "Henüz oluşturulmuş rapor yok."
+    },
+    "inbox": {
+      "statusOpen": "Açık",
+      "statusPending": "Beklemede",
+      "statusClosed": "Kapalı",
+      "saveStatus": "Güncelle",
+      "youPrefix": "Siz: ",
+      "recentComments": "Son Sosyal Yorumlar",
+      "commentAuthorFallback": "Yorumcu"
+    },
+    "automation": {
+      "ruleNamePlaceholder": "Kural adı",
+      "commentKeyword": "Yorum anahtar kelimesi",
+      "dmKeyword": "Direkt mesaj anahtar kelimesi",
+      "anyAccount": "Bağlı herhangi bir hesap",
+      "replyPlaceholder": "Otomatik yanıt metni",
+      "privateReplyLabel": "Meta izin verdiğinde özel yanıt gönder",
+      "captureLeadLabel": "Eşleşmede müşteri adayı (lead) kaydet",
+      "enabled": "Aktif",
+      "disabled": "Duraklatıldı",
+      "enable": "Etkinleştir",
+      "disable": "Duraklat",
+      "privateReplyNote": "Meta izin verdiğinde yorum sahibine özel yanıt istenir.",
+      "leadsTitle": "Yakalanan Müşteri Adayları",
+      "executionsTitle": "Son Kural Çalıştırmaları"
     }
   }
 }

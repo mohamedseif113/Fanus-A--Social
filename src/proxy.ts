@@ -40,8 +40,11 @@ export default async function proxy(request: NextRequest) {
     return applyCookies(intlResponse, session.cookies);
   }
 
-  if (!session.schemaReady && path !== "/login" && path !== "/auth/callback") {
-    return redirectTo("/login?error=schema");
+  if (!session.schemaReady) {
+    if (path !== "/login" && path !== "/auth/callback") {
+      return redirectTo("/login?error=schema");
+    }
+    return applyCookies(intlResponse, session.cookies);
   }
 
   if (!session.userId && !publicPaths.has(path)) {

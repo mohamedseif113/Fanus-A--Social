@@ -4,6 +4,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
 import { getRequestOrigin } from "@/lib/auth/request-origin";
+import { getAppSession } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { getPublicSupabaseConfig } from "@/lib/supabase/env";
 import type { AppLocale } from "@/i18n/routing";
@@ -33,6 +34,17 @@ function leave(locale: AppLocale, href: string): never {
   throw new Error("Redirect failed.");
 }
 
+async function leaveForCurrentSession(locale: AppLocale): Promise<never> {
+  const session = await getAppSession();
+  if (session.status === "needs_setup") {
+    leave(locale, "/setup");
+  }
+  if (session.status === "schema_unavailable") {
+    leave(locale, "/login?error=schema");
+  }
+  leave(locale, "/");
+}
+
 export async function signIn(_: AuthActionState, formData: FormData): Promise<AuthActionState> {
   if (getPublicSupabaseConfig().status !== "ready") {
     return { error: "not_configured" };
@@ -60,7 +72,8 @@ export async function signIn(_: AuthActionState, formData: FormData): Promise<Au
     return { error: "auth", detail: error.message };
   }
 
-  leave(parsed.data.locale, "/");
+  await leaveForCurrentSession(parsed.data.locale);
+  return { error: "auth" };
 }
 
 export async function signUp(_: AuthActionState, formData: FormData): Promise<AuthActionState> {
@@ -124,7 +137,8 @@ export async function signUp(_: AuthActionState, formData: FormData): Promise<Au
     leave(parsed.data.locale, "/login?notice=confirm");
   }
 
-  leave(parsed.data.locale, "/");
+  await leaveForCurrentSession(parsed.data.locale);
+  return { error: "auth" };
 }
 
 export async function completeSetup(

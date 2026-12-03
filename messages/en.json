@@ -30,12 +30,15 @@
       "insight": "Insight"
     },
     "dashboard": "Dashboard",
+    "assistant": "AI Assistant",
     "accounts": "Social accounts",
     "studio": "Content studio",
     "images": "Image studio",
     "calendar": "Content calendar",
     "publishing": "Publishing",
     "analytics": "Analytics",
+    "inbox": "Inbox",
+    "automation": "Automation",
     "settings": "Settings"
   },
   "Dashboard": {
@@ -48,6 +51,13 @@
     "activityActions": {
       "workspace_created": "Workspace created",
       "member_joined": "A member joined",
+      "accounts_connected": "Social accounts connected",
+      "account_disconnected": "Social account disconnected",
+      "strategy_generated": "Weekly AI strategy generated",
+      "strategy_approved": "Weekly AI strategy approved",
+      "post_published": "Post published to Meta",
+      "publish_failed": "Post publishing failed",
+      "report_generated": "Performance report generated",
       "unassigned": "No account selected",
       "untitled": "Post without text"
     },
@@ -90,34 +100,46 @@
     }
   },
   "Modules": {
-    "phase": "Later phase",
+    "phase": "Workspace",
+    "assistant": {
+      "title": "AI Marketing Assistant",
+      "description": "Generate weekly Turkish strategies grounded in your brand profile and real Meta performance."
+    },
     "accounts": {
       "title": "Social accounts",
-      "description": "Account connection, status, and profile details will live in this module. Sample accounts are not shown."
+      "description": "Manage your company account slots via Meta OAuth. Tokens stay encrypted on the server."
     },
     "studio": {
       "title": "Content studio",
-      "description": "Captions, ideas, hashtags, and calls to action open in a later phase."
+      "description": "Generate, edit, and save Turkish captions, ideas, and hashtags."
     },
     "images": {
       "title": "Image studio",
-      "description": "Image generation and preview in social formats open in a later phase."
+      "description": "Generate branded creatives and Instagram Stories (9:16) or upload media assets."
     },
     "calendar": {
       "title": "Content calendar",
-      "description": "Month and week planning, approval, and scheduling open in a later phase."
+      "description": "Schedule Feed posts and Instagram Stories in your workspace timezone with approval workflows."
     },
     "publishing": {
       "title": "Publishing",
-      "description": "The queue will update only from an official API response. There is no queue in this phase."
+      "description": "A post stays unpublished until Meta returns an external post id."
     },
     "analytics": {
-      "title": "Analytics",
-      "description": "Reach, impressions, and engagement will be read from insight records. There is no sample chart."
+      "title": "Analytics & Reports",
+      "description": "Real Meta insights, follower growth, top posts, and weekly/monthly reports. Missing metrics stay explicit."
+    },
+    "inbox": {
+      "title": "Inbox",
+      "description": "Instagram and Facebook Page messages and comments synced from Meta."
+    },
+    "automation": {
+      "title": "Automation",
+      "description": "Keyword rules triggered by verified Meta webhooks, with optional private replies and lead capture."
     },
     "settings": {
       "title": "Settings",
-      "description": "Profile, roles, and invites are managed here. Theme and language stay in the top bar."
+      "description": "Profile, brand identity, account slots, approval rules, and team invites."
     }
   },
   "NotFound": {
@@ -185,6 +207,182 @@
       "editor": "Editor",
       "approver": "Approver",
       "viewer": "Viewer"
+    }
+  },
+  "Phase2": {
+    "missing": "These server variables are required before this action can run:",
+    "connect": "Connect with Meta",
+    "disconnect": "Disconnect",
+    "confirmDisconnect": "Disconnect this account and delete its token?",
+    "noAccounts": "No accounts are connected.",
+    "chooseAccounts": "Choose the accounts Meta returned for this authorization.",
+    "saveAccounts": "Connect selected accounts",
+    "generate": "Generate",
+    "brief": "Brief",
+    "saveDraft": "Save draft",
+    "draftBody": "Draft text",
+    "delete": "Delete",
+    "duplicate": "Duplicate",
+    "schedule": "Schedule",
+    "requestApproval": "Request approval",
+    "approve": "Approve",
+    "reject": "Reject",
+    "noDrafts": "No drafts yet.",
+    "prompt": "Image prompt",
+    "upload": "Upload image",
+    "noImages": "No images yet.",
+    "sync": "Sync from Meta",
+    "reply": "Send reply",
+    "noMessages": "No conversations have been synced.",
+    "saveRule": "Save rule",
+    "noRules": "No automation rules yet.",
+    "retry": "Retry failed job",
+    "noJobs": "No publishing jobs yet.",
+    "unavailable": "Not returned by the platform",
+    "emptyMetric": "No snapshot",
+    "timezone": "Times use the workspace timezone."
+  },
+  "Phase3": {
+    "accounts": {
+      "slotUsage": "{count} / {max} account slots connected",
+      "unassignedSlot": "No slot",
+      "slotLabel": "Slot #{slot}",
+      "slotTitlePlaceholder": "Role / label (e.g. Main Instagram)",
+      "slotNotesPlaceholder": "Brand notes for AI",
+      "saveSlot": "Save slot",
+      "errors": {
+        "oauth": "Meta authorization failed or expired. Try connecting again.",
+        "meta": "Meta credentials or TOKEN_ENCRYPTION_KEY are not configured on the server.",
+        "schema": "Database schema is not up to date. Apply Phase 2 & Phase 3 migrations.",
+        "forbidden": "Only owners and admins can connect social accounts."
+      }
+    },
+    "settings": {
+      "title": "Brand Identity & Automation",
+      "subtitle": "Configure Fanus Yazılım brand voice, 3-account slot cap, approval gate, and scheduled automation.",
+      "readOnly": "Only owners and admins can edit workspace brand and automation settings.",
+      "companyName": "Company name",
+      "sector": "Sector",
+      "description": "Company description",
+      "descriptionPlaceholder": "What Fanus Yazılım builds, key value proposition, and tone...",
+      "brandVoice": "Brand voice",
+      "targetAudience": "Target audience",
+      "targetAudiencePlaceholder": "SMEs, software buyers, enterprise teams...",
+      "productsServices": "Products & services",
+      "productsPlaceholder": "Custom software, SaaS platforms, AI automation...",
+      "defaultHashtags": "Default hashtags (comma-separated)",
+      "visualStyle": "Visual & creative style",
+      "visualStylePlaceholder": "Minimal, warm neutral palette, modern tech editorial...",
+      "timezone": "Workspace timezone (IANA)",
+      "maxAccounts": "Account slot limit",
+      "requireApproval": "Require approval before publishing (never publish unapproved posts)",
+      "autoPublishApproved": "Automatically queue approved posts for Meta publishing",
+      "weeklyStrategyEnabled": "Enable scheduled weekly AI strategy generation",
+      "weeklyReportEnabled": "Enable automatic weekly performance report generation",
+      "weeklyStrategyDay": "Weekly strategy generation day",
+      "save": "Save workspace settings",
+      "days": {
+        "1": "Monday",
+        "2": "Tuesday",
+        "3": "Wednesday",
+        "4": "Thursday",
+        "5": "Friday",
+        "6": "Saturday",
+        "7": "Sunday"
+      }
+    },
+    "assistant": {
+      "promptLabel": "Ask the AI Marketing Assistant",
+      "defaultPrompt": "Bu hafta ne paylaşalım? Marka kimliğimize ve geçmiş performansımıza göre haftalık içerik planı oluştur.",
+      "weekStart": "Week starting (Monday)",
+      "generateButton": "Generate weekly strategy",
+      "approveStrategy": "Approve complete strategy & schedule",
+      "rejectStrategy": "Reject strategy",
+      "weekLabel": "Week of {week}",
+      "noStrategies": "No weekly strategies generated yet. Ask the assistant above to create one.",
+      "generateItemImage": "Generate visual",
+      "noItemImage": "No visual attached yet",
+      "creativeBrief": "Creative brief",
+      "unassignedAccount": "Select account",
+      "noMediaOption": "No attached visual",
+      "imagePromptLabel": "AI image prompt",
+      "saveItem": "Save item changes"
+    },
+    "studio": {
+      "alternative": "Alternative caption",
+      "draftTitlePlaceholder": "Draft title (optional)",
+      "hashtagsPlaceholder": "hashtags, comma, separated",
+      "updateDraft": "Update draft"
+    },
+    "images": {
+      "applyBrandStyle": "Apply workspace brand visual style"
+    },
+    "calendar": {
+      "noMedia": "No attached image (text only)",
+      "approvalRequiredOn": "Approval required before publishing",
+      "approvalRequiredOff": "Direct publishing permitted by workspace setting",
+      "monthView": "Month",
+      "weekView": "Week",
+      "queuePost": "Queue approved post",
+      "editPost": "Edit / reschedule",
+      "savePost": "Save changes",
+      "cancelPost": "Move to draft / cancel",
+      "weekdays": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
+      }
+    },
+    "publishing": {
+      "runDueNow": "Run due jobs now",
+      "notifications": "Publishing & Account Alerts",
+      "dismiss": "Dismiss"
+    },
+    "analytics": {
+      "collectNow": "Collect insights from Meta",
+      "generateWeekly": "Generate weekly report",
+      "generateMonthly": "Generate monthly report",
+      "overview30d": "Last 30 days overview",
+      "followers": "Followers",
+      "followerGrowth": "Follower growth",
+      "reach": "Reach",
+      "impressions": "Impressions",
+      "views": "Views",
+      "engagement": "Engagement",
+      "accountBreakdown": "Account performance",
+      "snapshotsLabel": "snapshots",
+      "bestPosts": "Best-performing posts",
+      "reports": "Weekly & Monthly Reports",
+      "noReports": "No generated reports yet."
+    },
+    "inbox": {
+      "statusOpen": "Open",
+      "statusPending": "Pending",
+      "statusClosed": "Closed",
+      "saveStatus": "Update",
+      "youPrefix": "You: ",
+      "recentComments": "Recent Social Comments",
+      "commentAuthorFallback": "Commenter"
+    },
+    "automation": {
+      "ruleNamePlaceholder": "Rule name",
+      "commentKeyword": "Comment keyword",
+      "dmKeyword": "Direct message keyword",
+      "anyAccount": "Any connected account",
+      "replyPlaceholder": "Automated reply message",
+      "privateReplyLabel": "Send private reply (where Meta allows)",
+      "captureLeadLabel": "Capture lead on match",
+      "enabled": "Active",
+      "disabled": "Paused",
+      "enable": "Enable",
+      "disable": "Pause",
+      "privateReplyNote": "Private reply requested when Meta permits it for the comment.",
+      "leadsTitle": "Captured Leads",
+      "executionsTitle": "Recent Rule Executions"
     }
   }
 }
