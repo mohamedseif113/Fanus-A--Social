@@ -7,7 +7,9 @@ import { decryptSecret } from "@/lib/crypto/tokens";
 import { metaPublicStatus } from "@/lib/meta/config";
 import { canManage, workspaceContext } from "@/lib/workspace/access";
 
-type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ handoff?: string; error?: string }> };
+type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ handoff?: string; error?: string; stage?: string }> };
+
+const knownOAuthErrors = new Set(["oauth", "meta", "schema", "forbidden", "no_pages"]);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -77,7 +79,8 @@ export default async function AccountsPage({ params, searchParams }: Props) {
 
       {query.error ? (
         <div className="rounded-xl border border-destructive/40 bg-card p-4 text-sm text-destructive">
-          {t3(`errors.${query.error}` as "errors.oauth")}
+          {t3(`errors.${knownOAuthErrors.has(query.error) ? query.error : "oauth"}` as "errors.oauth")}
+          {query.stage ? ` (${query.stage})` : ""}
         </div>
       ) : null}
 

@@ -254,7 +254,8 @@
         "oauth": "Meta authorization failed or expired. Try connecting again.",
         "meta": "Meta credentials or TOKEN_ENCRYPTION_KEY are not configured on the server.",
         "schema": "Database schema is not up to date. Apply Phase 2 & Phase 3 migrations.",
-        "forbidden": "Only owners and admins can connect social accounts."
+        "forbidden": "Only owners and admins can connect social accounts.",
+        "no_pages": "Meta authorization succeeded, but no managed Facebook Pages were returned for this account."
       }
     },
     "settings": {

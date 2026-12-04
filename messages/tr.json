@@ -254,7 +254,8 @@
         "oauth": "Meta yetkilendirmesi başarısız oldu veya süresi doldu. Yeniden deneyin.",
         "meta": "Sunucuda Meta kimlik bilgileri veya TOKEN_ENCRYPTION_KEY eksik.",
         "schema": "Veritabanı şeması güncel değil. Faz 2 ve Faz 3 migration dosyalarını uygulayın.",
-        "forbidden": "Sosyal hesapları yalnızca sahip ve yöneticiler bağlayabilir."
+        "forbidden": "Sosyal hesapları yalnızca sahip ve yöneticiler bağlayabilir.",
+        "no_pages": "Meta yetkilendirmesi tamamlandı ancak bu hesap için yönetilen bir Facebook Sayfası döndürülmedi."
       }
     },
     "settings": {
