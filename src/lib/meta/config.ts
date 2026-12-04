@@ -1,5 +1,6 @@
 import "server-only";
 import { encryptionReady } from "@/lib/crypto/tokens";
+import { metaScopes, metaScopesList, pagesFieldsForScopes } from "./scopes";
 
 const graphVersion = "v21.0";
 
@@ -27,14 +28,5 @@ export function metaCredentials() {
   };
 }
 
-export const metaScopes = [
-  "pages_show_list",
-  "pages_read_engagement",
-  "pages_manage_posts",
-  "pages_messaging",
-  "instagram_basic",
-  "instagram_content_publish",
-  "instagram_manage_comments",
-  "instagram_manage_messages",
-  "business_management",
-].join(",");
+// Re-export Facebook Pages scopes; add pages_messaging / instagram_* only after enabling them in Meta App Review.
+export { metaScopes, metaScopesList, pagesFieldsForScopes };

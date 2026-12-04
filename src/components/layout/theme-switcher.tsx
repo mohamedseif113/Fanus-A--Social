@@ -1,8 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import { useTheme } from "@/components/theme-provider";
 import { MonitorIcon, MoonIcon, SunIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 

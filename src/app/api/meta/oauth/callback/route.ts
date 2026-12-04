@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getRequestOrigin } from "@/lib/auth/request-origin";
 import { encryptSecret, encryptionReady } from "@/lib/crypto/tokens";
-import { graphUrl, metaCredentials } from "@/lib/meta/config";
+import { graphUrl, metaCredentials, metaScopesList, pagesFieldsForScopes } from "@/lib/meta/config";
 import { canManage, workspaceContext } from "@/lib/workspace/access";
 
 type PageAccount = {
@@ -58,8 +58,9 @@ export async function GET(request: Request) {
   );
   const longPayload = (await longLived.json().catch(() => null)) as { access_token?: string; expires_in?: number } | null;
   const userToken = longPayload?.access_token ?? shortPayload.access_token;
+  const pageFields = pagesFieldsForScopes(metaScopesList);
   const pagesResponse = await fetch(
-    `${graphUrl("/me/accounts")}?fields=id,name,access_token,instagram_business_account{id,username,name}`,
+    `${graphUrl("/me/accounts")}?fields=${pageFields}`,
     { headers: { Authorization: `Bearer ${userToken}` } },
   );
   const pagesPayload = (await pagesResponse.json().catch(() => null)) as { data?: PageAccount[]; error?: { message?: string } } | null;
